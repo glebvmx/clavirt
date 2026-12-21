@@ -1,0 +1,756 @@
+[
+  {
+    "id": "start_destroyed",
+    "check": "start_stop",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "destroyed",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "not_found"
+  },
+  {
+    "id": "start_quarantined",
+    "check": "start_stop",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 1,
+      "volumes": []
+    },
+    "expect_code": "policy_deny"
+  },
+  {
+    "id": "start_stopped_ok",
+    "check": "start_stop",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "ok"
+  },
+  {
+    "id": "replace_data_protected_ok",
+    "check": "replace_generation",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": true,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "vol1",
+          "path": "/d",
+          "kind": "data",
+          "data_protected": true
+        }
+      ]
+    },
+    "expect_code": "ok"
+  },
+  {
+    "id": "quarantine_data_vm",
+    "check": "quarantine",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": true,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "data_protected"
+  },
+  {
+    "id": "quarantine_data_volume",
+    "check": "quarantine",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "vol1",
+          "path": "/d",
+          "kind": "data",
+          "data_protected": true
+        }
+      ]
+    },
+    "expect_code": "data_protected"
+  },
+  {
+    "id": "quarantine_already",
+    "check": "quarantine",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 1,
+      "volumes": []
+    },
+    "expect_code": "conflict"
+  },
+  {
+    "id": "quarantine_destroyed",
+    "check": "quarantine",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "destroyed",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "not_found"
+  },
+  {
+    "id": "quarantine_ok",
+    "check": "quarantine",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "ok"
+  },
+  {
+    "id": "remove_data_flag_always",
+    "check": "remove_data_flag",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": true,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "data_protected"
+  },
+  {
+    "id": "delete_volume_protected",
+    "check": "delete_volume",
+    "volume_id": "vol1",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "vol1",
+          "path": "/d",
+          "kind": "data",
+          "data_protected": true
+        }
+      ]
+    },
+    "expect_code": "data_protected"
+  },
+  {
+    "id": "delete_volume_vm_protected",
+    "check": "delete_volume",
+    "volume_id": "vol1",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": true,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "vol1",
+          "path": "/d",
+          "kind": "data",
+          "data_protected": false
+        }
+      ]
+    },
+    "expect_code": "data_protected"
+  },
+  {
+    "id": "delete_volume_foreign",
+    "check": "delete_volume",
+    "volume_id": "vol1",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "vol1",
+          "path": "/d",
+          "kind": "data",
+          "data_protected": false,
+          "owner_vm_id": "other"
+        }
+      ]
+    },
+    "expect_code": "foreign_resource"
+  },
+  {
+    "id": "delete_volume_missing",
+    "check": "delete_volume",
+    "volume_id": "nope",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "not_found"
+  },
+  {
+    "id": "delete_volume_ok",
+    "check": "delete_volume",
+    "volume_id": "vol1",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "vol1",
+          "path": "/d",
+          "kind": "generation",
+          "data_protected": false,
+          "owner_vm_id": "v1"
+        }
+      ]
+    },
+    "expect_code": "ok"
+  },
+  {
+    "id": "gc_not_quarantined",
+    "check": "gc",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "policy_deny"
+  },
+  {
+    "id": "gc_missing_quarantine_started_at",
+    "check": "gc",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "unknown_state",
+    "note": "missing quarantine timestamp (not unknown clock)"
+  },
+  {
+    "id": "gc_retention_not_elapsed",
+    "check": "gc",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 999000,
+      "volumes": []
+    },
+    "expect_code": "policy_deny"
+  },
+  {
+    "id": "gc_retention_exact_boundary_ok",
+    "check": "gc",
+    "clock": 186400,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 100000,
+      "volumes": []
+    },
+    "expect_code": "ok",
+    "legacy_expect_code": "policy_deny"
+  },
+  {
+    "id": "gc_before_boundary",
+    "check": "gc",
+    "clock": 186399,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 100000,
+      "volumes": []
+    },
+    "expect_code": "policy_deny"
+  },
+  {
+    "id": "gc_data_protected",
+    "check": "gc",
+    "clock": 10000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": true,
+      "version": 1,
+      "quarantine_started_at": 1,
+      "volumes": []
+    },
+    "expect_code": "data_protected"
+  },
+  {
+    "id": "restore_requires_quarantine",
+    "check": "op_allowed",
+    "op": "restore",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "policy_deny"
+  },
+  {
+    "id": "restore_ok",
+    "check": "op_allowed",
+    "op": "restore",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 1,
+      "volumes": []
+    },
+    "expect_code": "ok"
+  },
+  {
+    "id": "create_always_ok",
+    "check": "op_allowed",
+    "op": "create",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "destroyed",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "ok"
+  },
+  {
+    "id": "unknown_op",
+    "check": "op_allowed",
+    "op": "explode",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "usage"
+  },
+  {
+    "id": "gc_after_retention_ok",
+    "check": "gc",
+    "clock": 10000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 100000,
+      "volumes": []
+    },
+    "expect_code": "ok",
+    "plan_item": "retention elapsed under both policies"
+  },
+  {
+    "id": "gc_unknown_volume_kind_denied",
+    "check": "gc",
+    "clock": 10000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 100000,
+      "volumes": [
+        {
+          "volume_id": "gen1",
+          "path": "/g",
+          "kind": "generation",
+          "data_protected": false,
+          "owner_vm_id": "v1"
+        },
+        {
+          "volume_id": "unk1",
+          "path": "/u",
+          "kind": "future_kind",
+          "data_protected": false,
+          "owner_vm_id": "v1"
+        }
+      ]
+    },
+    "expect_code": "unknown_state",
+    "plan_item": "GC fail-closed on unknown volume kind"
+  },
+  {
+    "id": "gc_missing_volume_kind_denied",
+    "check": "gc",
+    "clock": 10000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 100000,
+      "volumes": [
+        {
+          "volume_id": "empty1",
+          "path": "/e",
+          "kind": "",
+          "data_protected": false,
+          "owner_vm_id": "v1"
+        }
+      ]
+    },
+    "expect_code": "unknown_state",
+    "plan_item": "GC fail-closed on missing volume kind"
+  },
+  {
+    "id": "gc_allowlisted_os_and_data_ok",
+    "check": "gc",
+    "clock": 10000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 100000,
+      "volumes": [
+        {
+          "volume_id": "gen1",
+          "path": "/g",
+          "kind": "generation",
+          "data_protected": false,
+          "owner_vm_id": "v1"
+        },
+        {
+          "volume_id": "data1",
+          "path": "/d",
+          "kind": "data",
+          "data_protected": false,
+          "owner_vm_id": "v1"
+        },
+        {
+          "volume_id": "seed1",
+          "path": "/s",
+          "kind": "seed",
+          "data_protected": false,
+          "owner_vm_id": "v1"
+        }
+      ]
+    },
+    "expect_code": "ok",
+    "plan_item": "GC allows known OS + retain DATA kinds"
+  },
+
+  {
+    "id": "gc_unknown_clock_nan",
+    "check": "gc",
+    "clock": 0,
+    "clock_invalid": "nan",
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 1,
+      "volumes": []
+    },
+    "expect_code": "unknown_state",
+    "plan_item": "unknown clock"
+  },
+  {
+    "id": "gc_unknown_clock_inf",
+    "check": "gc",
+    "clock": 0,
+    "clock_invalid": "inf",
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "quarantined",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": 1,
+      "volumes": []
+    },
+    "expect_code": "unknown_state",
+    "plan_item": "unknown clock"
+  },
+  {
+    "id": "delete_protected_detached_volume",
+    "check": "delete_volume",
+    "volume_id": "vol-det",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "vol-det",
+          "path": "/ssd/.stands/a-data.qcow2",
+          "kind": "data",
+          "data_protected": true
+        }
+      ]
+    },
+    "expect_code": "data_protected",
+    "plan_item": "protected detached volume (empty owner_vm_id)"
+  },
+  {
+    "id": "delete_shared_base_denied",
+    "check": "delete_volume",
+    "volume_id": "base1",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 1,
+      "quarantine_started_at": null,
+      "volumes": [
+        {
+          "volume_id": "base1",
+          "path": "/ssd/base/sha256/abc/image.qcow2",
+          "kind": "base",
+          "data_protected": false
+        }
+      ]
+    },
+    "expect_code": "policy_deny",
+    "plan_item": "shared base"
+  },
+  {
+    "id": "name_reuse_active_name",
+    "check": "name_reuse",
+    "clock": 1000000,
+    "name": "ord-vm",
+    "ip": "",
+    "except_vm_id": "",
+    "existing": [
+      {
+        "vm_id": "other",
+        "name": "ord-vm",
+        "state": "stopped"
+      }
+    ],
+    "expect_code": "conflict",
+    "plan_item": "identity/name reuse"
+  },
+  {
+    "id": "name_reuse_reserved_name",
+    "check": "name_reuse",
+    "clock": 1000000,
+    "name": "ord-vm",
+    "ip": "",
+    "except_vm_id": "",
+    "existing": [
+      {
+        "vm_id": "other",
+        "name": "x",
+        "state": "quarantined",
+        "reserved_name": "ord-vm"
+      }
+    ],
+    "expect_code": "conflict",
+    "plan_item": "identity/name reuse"
+  },
+  {
+    "id": "name_reuse_reserved_ip",
+    "check": "name_reuse",
+    "clock": 1000000,
+    "name": "",
+    "ip": "192.168.200.51",
+    "except_vm_id": "",
+    "existing": [
+      {
+        "vm_id": "other",
+        "name": "x",
+        "state": "quarantined",
+        "reserved_ip": "192.168.200.51"
+      }
+    ],
+    "expect_code": "conflict",
+    "plan_item": "identity/name reuse"
+  },
+  {
+    "id": "name_reuse_destroyed_ok",
+    "check": "name_reuse",
+    "clock": 1000000,
+    "name": "ord-vm",
+    "ip": "",
+    "except_vm_id": "",
+    "existing": [
+      {
+        "vm_id": "other",
+        "name": "ord-vm",
+        "state": "destroyed"
+      }
+    ],
+    "expect_code": "ok",
+    "plan_item": "identity/name reuse"
+  },
+  {
+    "id": "name_reuse_except_self_ok",
+    "check": "name_reuse",
+    "clock": 1000000,
+    "name": "ord-vm",
+    "ip": "",
+    "except_vm_id": "self",
+    "existing": [
+      {
+        "vm_id": "self",
+        "name": "ord-vm",
+        "state": "stopped"
+      }
+    ],
+    "expect_code": "ok",
+    "plan_item": "identity/name reuse"
+  },
+  {
+    "id": "dual_writer_forbidden",
+    "check": "dual_writer",
+    "clock": 1000000,
+    "writers": [
+      "python",
+      "go"
+    ],
+    "expect_code": "policy_deny",
+    "plan_item": "forbid two writers"
+  },
+  {
+    "id": "dual_writer_single_ok",
+    "check": "dual_writer",
+    "clock": 1000000,
+    "writers": [
+      "python"
+    ],
+    "expect_code": "ok",
+    "plan_item": "forbid two writers"
+  },
+  {
+    "id": "dual_writer_empty_denied",
+    "check": "dual_writer",
+    "clock": 1000000,
+    "writers": [],
+    "expect_code": "policy_deny",
+    "plan_item": "forbid two writers"
+  },
+  {
+    "id": "requarantine_after_restore_shape_ok",
+    "check": "quarantine",
+    "clock": 1000000,
+    "vm": {
+      "vm_id": "v1",
+      "name": "a",
+      "state": "stopped",
+      "data_protected": false,
+      "version": 2,
+      "quarantine_started_at": null,
+      "volumes": []
+    },
+    "expect_code": "ok",
+    "plan_item": "\u043f\u043e\u0432\u0442\u043e\u0440\u043d\u044b\u0439 \u043a\u0430\u0440\u0430\u043d\u0442\u0438\u043d (policy admits; clock reset is runtime/executor)"
+  }
+]
