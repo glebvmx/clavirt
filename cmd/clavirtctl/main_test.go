@@ -24,7 +24,7 @@ func TestCLIUsageShowsProductName(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	os.Args = []string{"clavirt"}
+	os.Args = []string{"clavirtctl"}
 	os.Stderr = w
 	code := run(nil)
 	_ = w.Close()
@@ -34,8 +34,8 @@ func TestCLIUsageShowsProductName(t *testing.T) {
 	if code != 2 {
 		t.Fatalf("exit %d want 2", code)
 	}
-	if !strings.Contains(string(body), "usage: clavirt ") {
-		t.Fatalf("usage missing clavirt: %q", body)
+	if !strings.Contains(string(body), "usage: clavirtctl ") {
+		t.Fatalf("usage missing clavirtctl: %q", body)
 	}
 }
 
@@ -241,7 +241,7 @@ func TestCLINoLibvirtImportInSource(t *testing.T) {
 	s := string(raw)
 	for _, bad := range []string{"libvirt.org", "qemu:///", "sqlite", "store.", "executor."} {
 		if strings.Contains(s, bad) {
-			t.Fatalf("kvmctl must not reference %q", bad)
+			t.Fatalf("clavirtctl must not reference %q", bad)
 		}
 	}
 }

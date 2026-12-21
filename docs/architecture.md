@@ -11,7 +11,7 @@ host adapter. The public example uses the simulated path only.
 
 ~~~mermaid
 flowchart TD
-    CLI[CLI] --> API[Project HTTPS API]
+    CLI[clavirtctl] --> API[Project HTTPS API]
     UI[Web portal] --> API
     TF[Terraform provider · separate distribution] -.-> API
     API --> E[Go executor]

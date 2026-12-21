@@ -61,7 +61,7 @@ func TestDemo(t *testing.T) {
 		return hex.EncodeToString(b)
 	}
 	cli := func(args ...string) []byte {
-		cmd := exec.Command(filepath.Join(work, "clavirt"), args...)
+		cmd := exec.Command(filepath.Join(work, "clavirtctl"), args...)
 		cmd.Stderr = os.Stderr
 		out, err := cmd.Output()
 		check(err)

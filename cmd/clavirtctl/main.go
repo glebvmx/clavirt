@@ -1,4 +1,4 @@
-// clavirt is the operator CLI for CLAVIRT API and local initialization.
+// clavirtctl is the operator CLI for CLAVIRT API and local initialization.
 // Env/token/flags remain compatible with installed project credentials.
 // Parity target: platform/kvm_platform/cli.py + contracts/fixtures/cli_contract.json
 package main
@@ -24,7 +24,7 @@ func main() {
 }
 
 func run(argv []string) int {
-	name := "clavirt"
+	const name = "clavirtctl"
 	fs := flag.NewFlagSet(name, flag.ContinueOnError)
 	fs.SetOutput(os.Stderr)
 	base := fs.String("base-url", "http://127.0.0.1:8787", "API base URL")
@@ -42,7 +42,7 @@ func run(argv []string) int {
 
 	if args[0] == "version" {
 		if len(args) != 1 {
-			fmt.Fprintln(os.Stderr, "usage: clavirt version")
+			fmt.Fprintf(os.Stderr, "usage: %s version\n", name)
 			return 2
 		}
 		if err := json.NewEncoder(os.Stdout).Encode(buildinfo.Current()); err != nil {

@@ -11,7 +11,7 @@ API проверяет права участника проекта. Испол�
 
 ~~~mermaid
 flowchart TD
-    CLI[CLI] --> API[HTTPS API проекта]
+    CLI[clavirtctl] --> API[HTTPS API проекта]
     UI[Веб-портал] --> API
     TF[Провайдер Terraform · отдельная поставка] -.-> API
     API --> E[Исполнитель Go]

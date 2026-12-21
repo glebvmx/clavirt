@@ -536,7 +536,7 @@ func run(argv []string) int {
 				return 2
 			}
 		}
-		log.Printf("project TLS consumers terraform, kvmctl, Python operations and external project owners: unknown")
+		log.Printf("project TLS consumers terraform, clavirtctl, Python operations and external project owners: unknown")
 		if tlsProfile.ApplyGitLabOAuth {
 			log.Printf("project TLS consumer GitLab OAuth endpoint compatibility: unknown")
 		}

@@ -4,11 +4,11 @@
 
 CLAVIRT manages virtual machines on Linux through an HTTP API. The Go
 executor records operations in SQLite and uses libvirt to work with
-QEMU/KVM. The CLI and web portal both use the API.
+QEMU/KVM. The `clavirtctl` command and web portal both use the API.
 
 This release is a **read-only source preview** for developers. The included
 daemon requires a simulated host. It cannot run a production hypervisor.
-The daemon enforces read-only access. The CLI also supports write commands
+The daemon enforces read-only access. The `clavirtctl` client can write
 when pointed at another API. Use the local demo to try this release.
 
 ## Try the project
@@ -37,7 +37,7 @@ demo on loopback TLS | viewer | create denied (403) | 0 VMs | portal OK
 
 | Path | Responsibility |
 | --- | --- |
-| [cmd/kvmctl](cmd/kvmctl) | Source of the clavirt CLI |
+| [cmd/clavirtctl](cmd/clavirtctl) | Source of the `clavirtctl` command |
 | [internal/httpserver](internal/httpserver) | API, project access, browser sessions and portal |
 | [internal/executor](internal/executor) | Operation execution and recovery |
 | [internal/store](internal/store) | SQLite state, operation journal and project audit |

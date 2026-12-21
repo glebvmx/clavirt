@@ -1,4 +1,4 @@
-// Package apiclient is the HTTP client used by kvmctl (G1).
+// Package apiclient is the HTTP client used by clavirtctl (G1).
 // No imports of server/store/libvirt — API contract only.
 package apiclient
 

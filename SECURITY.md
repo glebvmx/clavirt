@@ -1,5 +1,7 @@
 # Security reporting
 
+[Русский](SECURITY.ru.md) · [Overview](README.md)
+
 Use the repository's **Security → Report a vulnerability** form for private
 reports. Include the affected tag, the component and a minimal example using
 synthetic data. Keep credentials, guest data and operational logs out of
