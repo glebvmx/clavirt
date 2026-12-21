@@ -32,6 +32,12 @@ embedded code and additional notices such as PATENTS in golang.org/x/sys.
 | modernc.org/mathutil | v1.6.0 |
 | modernc.org/memory | v1.8.0 |
 
+The [Terraform provider module](terraform-provider-clavirt/go.mod) lists
+its own dependencies, including Terraform Plugin SDK v2.35.0. The
+[checksums](terraform-provider-clavirt/go.sum) accompany that module.
+Go downloads these dependencies separately. Terraform CLI is an external
+tool. Its source and binaries are not included.
+
 The Go bindings for libvirt use the MIT license. The system libvirt
 libraries are installed separately. This repository contains no Linux
 kernel, KVM modules, QEMU binaries, ZFS modules, VM disks or OS image.

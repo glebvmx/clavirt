@@ -13,7 +13,7 @@ host adapter. The public example uses the simulated path only.
 flowchart TD
     CLI[clavirtctl] --> API[Project HTTPS API]
     UI[Web portal] --> API
-    TF[Terraform provider · separate distribution] -.-> API
+    TF[Terraform provider] -.-> API
     API --> E[Go executor]
     E <--> DB[(SQLite journal)]
     E --> F[Fake host · Alpha]
@@ -65,4 +65,6 @@ flowchart TD
 
 The native diagrams describe source paths. Migration, network configuration,
 snapshots, host failure recovery and backup are outside the demo. The release
-contains no Terraform provider, production profiles, host installer or OS.
+contains no production profiles, host installer or OS.
+The [Terraform example](../terraform-provider-clavirt/README.md) demonstrates
+the network, load balancer and database resources using a local plan.

@@ -33,6 +33,15 @@ demo on loopback TLS | viewer | create denied (403) | 0 VMs | portal OK
 
 [Setup and tests](docs/getting-started.md) · [Contributing](CONTRIBUTING.md) · [Reporting security issues](SECURITY.md)
 
+## Explore Terraform
+
+The [Terraform provider](terraform-provider-clavirt/README.md) includes
+source and tests. The [HCL example](examples/terraform) connects a VPC,
+two subnets, a NAT gateway, a security group, an application load balancer
+and Managed PostgreSQL. Install Terraform 1.17.2 and Python 3 separately.
+After `make deps`, run `GOPROXY=off make terraform-plan` to inspect nine
+proposed resources without applying changes.
+
 ## Source guide
 
 | Path | Responsibility |

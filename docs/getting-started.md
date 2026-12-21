@@ -12,7 +12,7 @@ apt-get install --no-install-recommends build-essential pkg-config libvirt-dev c
 ~~~
 
 Run the rest as an unprivileged user from the repository root. The first
-step downloads and verifies dependencies for both modules. The subsequent
+step downloads and verifies dependencies for all three modules. The subsequent
 checks use the local cache. The daemon tests enable CGO and the libvirt tag.
 
 ~~~sh

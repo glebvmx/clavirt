@@ -32,6 +32,14 @@ demo on loopback TLS | viewer | create denied (403) | 0 VMs | portal OK
 
 [Подготовка среды и тесты](docs/getting-started.ru.md) · [Обратная связь](CONTRIBUTING.ru.md) · [Безопасность](SECURITY.ru.md)
 
+## Пример Terraform
+
+В репозиторий входят [исходники и тесты провайдера](terraform-provider-clavirt/README.ru.md).
+[Пример на HCL](examples/terraform) связывает VPC, две подсети, шлюз NAT,
+группу безопасности, балансировщик приложений и управляемый PostgreSQL.
+Установите Terraform 1.17.2 и Python 3. После `make deps` выполните
+`GOPROXY=off make terraform-plan`. План покажет девять ресурсов без их создания.
+
 ## Где искать код
 
 | Каталог | Назначение |
