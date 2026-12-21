@@ -11,6 +11,22 @@ daemon requires a simulated host. It cannot run a production hypervisor.
 The daemon enforces read-only access. The `clavirtctl` client can write
 when pointed at another API. Use the local demo to try this release.
 
+## Managed services and networking
+
+The [CLAVIRT Terraform provider](terraform-provider-clavirt/README.md) models
+a web application and its private database. The local plan proposes **nine
+resources** without creating them.
+
+| Service | What the Terraform example configures |
+| --- | --- |
+| [Managed PostgreSQL 17](examples/terraform/postgresql.tf) | Primary and standby nodes, seven days of backup retention, deletion protection, a reporting role and its database |
+| [Application Load Balancer (ALB)](examples/terraform/alb.tf) | HTTP routing by hostname and path, a health check, a certificate reference and a Git SSH target |
+| [Virtual Private Cloud (VPC)](examples/terraform/network.tf) | Separate subnets for the application and database |
+| [NAT Gateway and security groups](examples/terraform/network.tf) | Outbound NAT for the application subnet and a security group that permits HTTPS and DNS |
+
+[Run the local Terraform plan](#explore-terraform) to inspect the dependencies.
+The example uses synthetic IDs and never runs `apply`.
+
 ## Try the project
 
 On Debian 13 amd64 with Go 1.27.5, a C compiler, pkg-config, libvirt
@@ -35,12 +51,10 @@ demo on loopback TLS | viewer | create denied (403) | 0 VMs | portal OK
 
 ## Explore Terraform
 
-The [Terraform provider](terraform-provider-clavirt/README.md) includes
-source and tests. The [HCL example](examples/terraform) connects a VPC,
-two subnets, a NAT gateway, a security group, an application load balancer
-and Managed PostgreSQL. Install Terraform 1.17.2 and Python 3 separately.
-After `make deps`, run `GOPROXY=off make terraform-plan` to inspect nine
-proposed resources without applying changes.
+Install Terraform 1.17.2 and Python 3 in addition to the tools above.
+After `make deps`, run `GOPROXY=off make terraform-plan` from the repository
+root. The script checks the [HCL example](examples/terraform) and removes
+the temporary plan on exit.
 
 ## Source guide
 
