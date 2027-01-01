@@ -1,6 +1,6 @@
 # CLAVIRT architecture
 
-[Русский](architecture.ru.md)
+
 
 ## Control and execution
 

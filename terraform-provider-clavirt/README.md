@@ -1,6 +1,6 @@
 # CLAVIRT Terraform provider
 
-[Русский](README.ru.md) · [Overview](../README.md) · [Example](../examples/terraform)
+[Overview](../README.md) · [Example](../examples/terraform)
 
 The provider calls the project HTTP API. The server owns resource changes
 and the operation journal. This source preview includes no provider binary,
