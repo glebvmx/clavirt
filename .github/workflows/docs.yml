@@ -1,0 +1,32 @@
+name: Documentation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Check the reviewed revision, English documentation
+        env:
+          REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          test -s README.md
+          if grep -P '[\x{0400}-\x{04ff}]|\]\([^)]*\.ru\.md\)' README.md; then
+            echo "Keep the project overview in English"
+            exit 1
+          fi
+          while IFS= read -r link; do
+            case "$link" in https://*|http://*|'#'*|mailto:*|/*) continue ;; esac
+            test -e "${link%%#*}" || { echo "Missing README target: $link"; exit 1; }
+          done < <(grep -oE '\]\([^)]+\)' README.md | cut -c3- | sed 's/)$//')

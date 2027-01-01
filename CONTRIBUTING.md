@@ -1,6 +1,6 @@
 # Contributing
 
-[Русский](CONTRIBUTING.ru.md) · [Overview](README.md)
+[Overview](README.md)
 
 Use GitHub Issues for reproducible problems with the developer preview.
 Include the tag, Go version, operating system, command, expected result

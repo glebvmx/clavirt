@@ -1,6 +1,6 @@
 # Development environment
 
-[Русский](getting-started.ru.md) · [Overview](../README.md)
+[Overview](../README.md)
 
 Use a disposable Debian 13 amd64 development environment. Install the
 following packages as administrator. Install Go 1.27.5 separately and

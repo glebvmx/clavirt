@@ -1,6 +1,6 @@
 # CLAVIRT · Developer Alpha
 
-[Русский](README.ru.md) · [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Changes](CHANGELOG.md)
+[Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) · [Changes](CHANGELOG.md)
 
 CLAVIRT manages virtual machines on Linux through an HTTP API. The Go
 executor records operations in SQLite and uses libvirt to work with

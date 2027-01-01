@@ -1,6 +1,6 @@
 # Changes
 
-[Русский](CHANGELOG.ru.md) · [Overview](README.md)
+[Overview](README.md)
 
 ## Unreleased
 

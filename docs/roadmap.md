@@ -1,6 +1,6 @@
 # Roadmap
 
-[Русский](roadmap.ru.md) · [Overview](../README.md)
+[Overview](../README.md)
 
 | Stage | Goal |
 | --- | --- |
