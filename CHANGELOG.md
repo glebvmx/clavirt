@@ -7,8 +7,7 @@
 Added [Terraform provider source](terraform-provider-clavirt/README.md)
 and a plan-only example for networking, ALB and Managed PostgreSQL.
 
-The developer command is now `clavirtctl`. Setup and roadmap pages are
-available separately in English and Russian.
+The developer command is now `clavirtctl`. The setup and roadmap pages are in English.
 
 ## v0.1.0-alpha.1
 
